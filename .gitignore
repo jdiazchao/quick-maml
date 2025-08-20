@@ -1,0 +1,8 @@
+.venv/
+
+wandb/
+
+__pycache__/
+
+*.egg-info/
+*.egg-link

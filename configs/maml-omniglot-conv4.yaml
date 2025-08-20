@@ -1,0 +1,20 @@
+# ominiglot-conv4.yaml
+
+model:
+  type: convnet
+  layers: [64, 64, 64, 64]
+dataset:
+  n_way: 5
+  k_shot: 1
+  q_shot: 15
+optimizer:
+  type: adam
+  lr: 0.001
+maml:
+  num_tasks: 16
+  val_num_tasks: 500
+  iter: 50000
+  eval_every: 100
+  inner_it: 1
+  start_inner_lr: 0.1
+  first_order_it: 25000
