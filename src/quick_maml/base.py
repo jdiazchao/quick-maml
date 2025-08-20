@@ -75,22 +75,18 @@ class MAML():
         *,
         optimizer_builder: OptimizerBuilder = OptimizerBuilder(lr=1e-2),
         itr: int = 10,
-        optimizer_type: type[Optimizer] = torch.optim.Adam,
-        optimizer_kwargs: dict = None,
         criterion: Callable = None,
         device: torch.device = None,
         show: bool = True
     ) -> nn.Module:
         device = device or self.device
-        _optimizer_kwargs = {} if optimizer_kwargs is None else optimizer_kwargs.copy()
-        _optimizer_kwargs.setdefault('lr', lr)
 
         if isinstance(dataloader, list):
             dataset = ListDataset(dataloader)
             dataloader = DataLoader(dataset)
 
         model = self.copy_model(device)
-        optimizer = optimizer_type(model.parameters(), **_optimizer_kwargs)
+        optimizer = optimizer_builder(model.parameters())
         for _ in range(itr):
             train_one_epoch(
                 model,
